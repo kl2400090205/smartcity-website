@@ -1,0 +1,263 @@
+/* ================= FULL PAGE ================= */
+
+.login-page{
+
+position:fixed;
+
+top:0;
+left:0;
+right:0;
+bottom:0;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(rgba(0,0,30,0.7), rgba(0,0,50,0.8)),
+url("../assets/images/city.jpg");
+
+background-size:cover;
+background-position:center;
+
+font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+
+
+/* ================= PREMIUM HEADING ================= */
+
+.portal-heading{
+
+position:absolute;
+
+top:10px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:41px;
+
+font-weight:bold;
+
+text-align:center;
+
+z-index:10;
+
+background:linear-gradient(
+90deg,
+#00f7ff,
+#ffffff,
+#00f7ff,
+#0066ff
+);
+
+background-size:400%;
+
+background-clip:text;
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+-webkit-text-fill-color:transparent;
+
+animation:gradientFlow 8s linear infinite;
+
+}
+
+
+
+/* OPTIONAL SUBTEXT */
+
+.portal-heading span{
+
+display:block;
+
+font-size:22px;
+
+margin-top:10px;
+
+color:white;
+
+animation:fadeIn 3s;
+
+}
+
+
+
+/* ================= LOGIN BOX ================= */
+
+.login-container{
+
+position:relative;
+
+z-index:5;
+
+width:420px;
+
+padding:45px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+
+box-shadow:0 0 40px rgba(0,255,255,0.4);
+
+margin-top:80px;
+
+animation:fadeIn 1s;
+
+}
+
+
+
+/* ================= TITLE ================= */
+
+.login-container h2{
+
+text-align:center;
+
+color:#00eaff;
+
+margin-bottom:20px;
+
+}
+
+
+
+/* ================= LABEL ================= */
+
+.login-container label{
+
+display:block;
+
+margin-top:15px;
+
+color:white;
+
+}
+
+
+
+/* ================= INPUT ================= */
+
+.login-container input{
+
+width:100%;
+
+padding:12px;
+
+margin-top:5px;
+
+border-radius:8px;
+
+border:none;
+
+outline:none;
+
+background:rgba(255,255,255,0.9);
+
+}
+
+
+
+/* ================= BUTTON ================= */
+
+.login-btn{
+
+width:100%;
+
+margin-top:25px;
+
+padding:12px;
+
+border:none;
+
+border-radius:30px;
+
+background:linear-gradient(to right,#00eaff,#0066ff);
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+
+
+.login-btn:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+
+
+/* ================= LINK ================= */
+
+.register-text{
+
+margin-top:20px;
+
+text-align:center;
+
+color:white;
+
+}
+
+
+
+.register-text a{
+
+color:#00eaff;
+
+text-decoration:none;
+
+}
+
+
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes gradientFlow{
+
+0%{
+background-position:0%;
+}
+
+100%{
+background-position:400%;
+}
+
+}
+
+
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+transform:translateY(-20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}

@@ -1,0 +1,115 @@
+/* ===== PREMIUM SMART CITY DESIGN ===== */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* Main Page Container */
+.city-details-page {
+  padding: 100px;
+  color: #ffffff;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Page Title */
+.city-details-page h1 {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #00f5ff, #00ff94);
+  background-clip: text;          /* Standard */
+  -webkit-background-clip: text;  /* For Chrome/Safari */
+  color: transparent;             /* Standard way */
+}
+
+/* Section Card Design */
+.city-details-page section {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Hover Effect */
+.city-details-page section:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 255, 200, 0.4);
+}
+
+/* Section Headings */
+.city-details-page h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #00ffcc;
+  border-left: 5px solid #00ffcc;
+  padding-left: 12px;
+}
+
+/* Paragraph Styling */
+.city-details-page p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 8px 0;
+  color: #f1f1f1;
+}
+
+/* Lists */
+.city-details-page ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+.city-details-page li {
+  padding: 8px 0;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: padding-left 0.3s ease, color 0.3s ease;
+}
+
+.city-details-page li:hover {
+  padding-left: 10px;
+  color: #00ffd5;
+}
+
+/* Emergency Section Highlight */
+.city-details-page section:nth-of-type(5) {
+  border: 1px solid rgba(255, 0, 0, 0.5);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+/* Smooth Fade Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .city-details-page {
+    padding: 20px;
+  }
+
+  .city-details-page h1 {
+    font-size: 28px;
+  }
+
+  .city-details-page section {
+    padding: 20px;
+  }
+}

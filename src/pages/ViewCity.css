@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+.cities-container {
+  padding: 50px;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(120deg, #f8fafc, #e0f2fe);
+  min-height: 100vh;
+}
+
+.cities-title {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #0f172a;
+}
+
+/* 🔍 SEARCH BAR */
+
+.search-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  width: 350px;
+  padding: 14px 20px;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  width: 420px;
+  box-shadow: 0 12px 35px rgba(99, 102, 241, 0.3);
+}
+
+/* 🌆 CITY GRID */
+
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.city-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.35s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.city-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(99, 102, 241, 0.25);
+}
+
+.city-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.city-link {
+  display: block;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #6366f1;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.city-link:hover {
+  color: #0ea5e9;
+}
+
+.no-result {
+  text-align: center;
+  font-size: 18px;
+  color: #64748b;
+}

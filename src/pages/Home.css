@@ -1,0 +1,99 @@
+/* Remove white spacing */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Main background */
+.home {
+  min-height: 90vh;
+  background: #0a1a2f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 75px 8%;
+  color: white;
+}
+
+/* Flex layout */
+.home-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* LEFT SIDE */
+.left {
+  flex: 1;
+}
+
+.left h1 {
+  font-size: 55px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.left h1 span {
+  color: #00e5ff;
+}
+
+.left p {
+  margin-top: 25px;
+  font-size: 18px;
+  color: #cfd8dc;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 35px;
+}
+
+.explore {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+
+.explore:hover {
+  transform: scale(1.05);
+}
+
+.learn {
+  background: transparent;
+  border: 2px solid white;
+  padding: 14px 32px;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* RIGHT SIDE */
+.right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* White rounded card */
+.image-card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.2);
+}
+
+.image-card img {
+  width: 500px;
+  max-width: 100%;
+}
