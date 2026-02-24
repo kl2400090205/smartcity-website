@@ -1,107 +1,183 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login({ login }) {
 
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
-const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [captcha, setCaptcha] = useState("");
+  const [userCaptcha, setUserCaptcha] = useState("");
 
+  const [showForgot, setShowForgot] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
 
-// LOGIN FUNCTION
-const handleLogin = () => {
+  // Generate CAPTCHA
+  const generateCaptcha = () => {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let result = "";
+    for (let i = 0; i < 6; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setCaptcha(result);
+  };
 
-// default admin login
-if(email === "admin" && password === "123"){
+  useEffect(() => {
+    generateCaptcha();
+  }, []);
 
-alert("Admin Login Successful");
+  // LOGIN
+  const handleLogin = () => {
 
-login();
+    if (userCaptcha !== captcha) {
+      alert("Invalid CAPTCHA ❌");
+      generateCaptcha();
+      return;
+    }
 
-navigate("/home");
+    if (email === "admin" && password === "123") {
+      alert("Admin Login Successful ✅");
+      login();
+      navigate("/home");
+    } 
+    else {
+      const savedEmail = localStorage.getItem("userEmail");
+      const savedPassword = localStorage.getItem("userPassword");
 
-}
+      if (email === savedEmail && password === savedPassword) {
+        alert("User Login Successful ✅");
+        login();
+        navigate("/home");
+      } 
+      else {
+        alert("Invalid Email or Password ❌");
+      }
+    }
+  };
 
-// registered user login
-else{
+  // RESET PASSWORD
+  const handleResetPassword = () => {
+    const savedEmail = localStorage.getItem("userEmail");
 
-const savedEmail = localStorage.getItem("userEmail");
-const savedPassword = localStorage.getItem("userPassword");
+    if (resetEmail === savedEmail) {
+      localStorage.setItem("userPassword", newPassword);
+      alert("Password Updated Successfully ✅");
+      setShowForgot(false);
+    } else {
+      alert("Email not found ❌");
+    }
+  };
 
-if(email === savedEmail && password === savedPassword){
+  return (
+    <div className="login-page">
 
-alert("User Login Successful");
+      <h1 className="portal-heading">
+        Welcome to Smart City Portal
+      </h1>
 
-login();
+      <div className="login-container">
 
-navigate("/home");
+        {!showForgot ? (
+          <>
+            <h2>Login</h2>
 
-}
-else{
+            <label>Email</label>
+            <input
+              type="text"
+              placeholder="Enter username"
+              value={email}
+              onChange={(e)=>setEmail(e.target.value)}
+            />
 
-alert("Invalid Email or Password");
+            <label>Password</label>
+            <input
+              type="password"
+              placeholder="Enter password"
+              value={password}
+              onChange={(e)=>setPassword(e.target.value)}
+            />
 
-}
+            {/* CAPTCHA */}
+            <div className="captcha-box">
+              <span className="captcha-text">
+                {captcha.split("").map((char, index) => (
+                  <span
+                    key={index}
+                    style={{
+                      color: `hsl(${Math.random()*360}, 100%, 50%)`,
+                      display: "inline-block",
+                      transform: `rotate(${Math.random()*30 - 15}deg)`
+                    }}
+                  >
+                    {char}
+                  </span>
+                ))}
+              </span>
 
-}
+              <button
+                type="button"
+                className="refresh-btn"
+                onClick={generateCaptcha}
+              >
+                ↻
+              </button>
+            </div>
 
-};
+            <input
+              type="text"
+              placeholder="Enter verification code"
+              value={userCaptcha}
+              onChange={(e)=>setUserCaptcha(e.target.value)}
+            />
 
+            <button className="login-btn" onClick={handleLogin}>
+              Login
+            </button>
 
-return(
+            <p className="forgot-text" onClick={()=>setShowForgot(true)}>
+              Forgot Password?
+            </p>
 
-<div className="login-page">
+            <p className="register-text">
+              New user? <Link to="/register">Register</Link>
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>Reset Password</h2>
 
-{/* HEADING */}
-<h1 className="portal-heading">
-Welcome to Smart City Portal
-</h1>
+            <label>Registered Email</label>
+            <input
+              type="text"
+              placeholder="Enter registered email"
+              value={resetEmail}
+              onChange={(e)=>setResetEmail(e.target.value)}
+            />
 
+            <label>New Password</label>
+            <input
+              type="password"
+              placeholder="Enter new password"
+              value={newPassword}
+              onChange={(e)=>setNewPassword(e.target.value)}
+            />
 
-{/* LOGIN BOX */}
-<div className="login-container">
+            <button className="login-btn" onClick={handleResetPassword}>
+              Update Password
+            </button>
 
-<h2>Login</h2>
+            <p className="forgot-text" onClick={()=>setShowForgot(false)}>
+              Back to Login
+            </p>
+          </>
+        )}
 
-
-<label>Email</label>
-
-<input
-type="text"
-placeholder="Enter username"
-value={email}
-onChange={(e)=>setEmail(e.target.value)}
-/>
-
-
-<label>Password</label>
-
-<input
-type="password"
-placeholder="Enter password"
-value={password}
-onChange={(e)=>setPassword(e.target.value)}
-/>
-
-
-<button className="login-btn" onClick={handleLogin}>
-Login
-</button>
-
-
-<p className="register-text">
-New user? <Link to="/register">Register</Link>
-</p>
-
-
-</div>
-
-</div>
-
-);
-
+      </div>
+    </div>
+  );
 }
 
 export default Login;

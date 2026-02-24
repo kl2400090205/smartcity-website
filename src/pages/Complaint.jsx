@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import "./Reports.css";
+import "./Complaint.css";
 
-function Reports() {
+function Complaint() {
   const [formData, setFormData] = useState({
     issue: "",
     location: "",
@@ -20,26 +20,36 @@ function Reports() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
+
     setFormData({
       issue: "",
       location: "",
       description: ""
     });
+
+    // Hide success message after 3 seconds
+    setTimeout(() => {
+      setSubmitted(false);
+    }, 3000);
   };
 
   return (
-    <div className="reports">
-      <h1>Report an Issue</h1>
+    <div className="complaint-page">
+      <h1>Raise a Complaint</h1>
       <p className="subtitle">
         Help us improve the city by reporting problems in your area.
       </p>
 
-      <div className="report-container">
-
-        <form onSubmit={handleSubmit} className="report-form">
+      <div className="complaint-container">
+        <form onSubmit={handleSubmit} className="complaint-form">
 
           <label>Issue Type</label>
-          <select name="issue" value={formData.issue} onChange={handleChange} required>
+          <select
+            name="issue"
+            value={formData.issue}
+            onChange={handleChange}
+            required
+          >
             <option value="">Select Issue</option>
             <option>Broken Street Light</option>
             <option>Road Damage</option>
@@ -67,15 +77,18 @@ function Reports() {
             required
           ></textarea>
 
-          <button type="submit">Submit Report</button>
+          <button type="submit">Submit Complaint</button>
 
-          {submitted && <p className="success">✅ Report submitted successfully!</p>}
+          {submitted && (
+            <p className="success">
+              ✅ Complaint submitted successfully!
+            </p>
+          )}
 
         </form>
-
       </div>
     </div>
   );
 }
 
-export default Reports;
+export default Complaint;

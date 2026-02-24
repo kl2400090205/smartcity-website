@@ -1,75 +1,68 @@
-.profile-page{
-
-position:fixed;
-
-top:0;
-left:0;
-right:0;
-bottom:0;
-
-display:flex;
-
-justify-content:center;
-align-items:center;
-
-background:linear-gradient(135deg,#1e3c72,#2a5298);
-
+/* Profile Page Layout */
+.profile-page {
+  min-height: 80vh;
+  padding-top: 140px; /* Space for navbar */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
 }
 
-
-.profile-card{
-
-width:300px;
-
-padding:25px;
-
-border-radius:15px;
-
-background:rgba(255,255,255,0.1);
-
-backdrop-filter:blur(15px);
-
-text-align:center;
-
-color:white;
-
-box-shadow:0 0 20px cyan;
-
+/* Profile Card */
+.profile-card {
+  width: 350px;
+  padding: 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 25px cyan;
 }
 
-
-.profile-img{
-
-width:80px;
-
-margin-bottom:10px;
-
+/* Profile Image */
+.profile-img {
+  width: 90px;
+  margin-bottom: 15px;
 }
 
-
-.info{
-
-font-size:14px;
-
-margin:15px 0;
-
+/* Buttons */
+.profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
 }
 
+.profile-menu button {
+  padding: 10px;
+  border: none;
+  border-radius: 25px;
+  background: #00e0e0;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
 
-.logout-btn{
+.profile-menu button:hover {
+  background: #00ffff;
+  transform: scale(1.05);
+}
 
-width:100%;
+/* Logout Button */
+.logout-btn {
+  background: red !important;
+  color: white !important;
+}
 
-padding:8px;
+/* Info Section */
+.info {
+  font-size: 14px;
+  margin-top: 20px;
+  text-align: left;
+}
 
-border:none;
-
-border-radius:20px;
-
-background:red;
-
-color:white;
-
-cursor:pointer;
-
+.info p {
+  margin: 8px 0;
 }

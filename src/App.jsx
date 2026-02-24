@@ -17,11 +17,12 @@ import Profile from "./pages/Profile";
 import CityDetails from "./pages/CityDetails";
 import About from "./pages/About";
 import Services from "./pages/Services";
-import Reports from "./pages/Reports";
+import Complaint from "./pages/Complaint";
+import MyComplaints from "./pages/MyComplaints";
 
 import "./App.css";
 
-// Protected Route Component
+/* 🔐 Protected Route */
 function ProtectedRoute({ isLoggedIn, children }) {
   if (!isLoggedIn) {
     return <Navigate to="/" replace />;
@@ -30,7 +31,6 @@ function ProtectedRoute({ isLoggedIn, children }) {
 }
 
 function App() {
-  // Login state (always starts false)
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const handleLogin = () => {
@@ -49,7 +49,7 @@ function App() {
 
       <Routes>
 
-        {/* Login Page (Default Page) */}
+        {/* Login */}
         <Route
           path="/"
           element={
@@ -61,7 +61,7 @@ function App() {
           }
         />
 
-        {/* Register Page */}
+        {/* Register */}
         <Route path="/register" element={<Register />} />
 
         {/* Home */}
@@ -70,16 +70,6 @@ function App() {
           element={
             <ProtectedRoute isLoggedIn={isLoggedIn}>
               <Home />
-            </ProtectedRoute>
-          }
-        />
-
-        {/* About */}
-        <Route
-          path="/about"
-          element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
-              <About />
             </ProtectedRoute>
           }
         />
@@ -94,12 +84,22 @@ function App() {
           }
         />
 
-        {/* Reports */}
+        {/* Raise Complaint */}
         <Route
-          path="/reports"
+          path="/complaint"
           element={
             <ProtectedRoute isLoggedIn={isLoggedIn}>
-              <Reports />
+              <Complaint />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* My Complaints */}
+        <Route
+          path="/my-complaints"
+          element={
+            <ProtectedRoute isLoggedIn={isLoggedIn}>
+              <MyComplaints />
             </ProtectedRoute>
           }
         />
@@ -130,6 +130,16 @@ function App() {
           element={
             <ProtectedRoute isLoggedIn={isLoggedIn}>
               <AddCity />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* About */}
+        <Route
+          path="/about"
+          element={
+            <ProtectedRoute isLoggedIn={isLoggedIn}>
+              <About />
             </ProtectedRoute>
           }
         />

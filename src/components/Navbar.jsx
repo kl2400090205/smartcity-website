@@ -6,8 +6,8 @@ function Navbar({ logout }) {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    logout();           // update login state in App.jsx
-    navigate("/");      // go to login page
+    logout();
+    navigate("/");
   };
 
   return (
@@ -18,7 +18,11 @@ function Navbar({ logout }) {
         <NavLink to="/home">Home</NavLink>
         <NavLink to="/cities">Cities</NavLink>
         <NavLink to="/services">Services</NavLink>
-        <NavLink to="/reports">Reports</NavLink>
+
+        {/* ✅ Correct Link */}
+        <NavLink to="/complaint">Raise a Complaint</NavLink>
+        <NavLink to="/my-complaints">My Complaints</NavLink>
+
         <NavLink to="/about">About</NavLink>
         <NavLink to="/profile">Profile</NavLink>
 

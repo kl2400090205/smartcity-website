@@ -3,73 +3,122 @@ import "./Profile.css";
 import { useNavigate } from "react-router-dom";
 
 function Profile({ logout }) {
+  const navigate = useNavigate();
 
-const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState("view");
+  const [user, setUser] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: ""
+  });
 
-const [user, setUser] = useState({});
+  useEffect(() => {
+    setUser({
+      name: localStorage.getItem("userName") || "VENKATESH",
+      email: localStorage.getItem("userEmail") || "gmail@gmail.com",
+      phone: localStorage.getItem("userPhone") || "+91 9876543210",
+      address: localStorage.getItem("userAddress") || "Smart City, India"
+    });
+  }, []);
 
-useEffect(()=>{
+  const handleChange = (e) => {
+    setUser({ ...user, [e.target.name]: e.target.value });
+  };
 
-setUser({
+  const handleSave = () => {
+    localStorage.setItem("userName", user.name);
+    localStorage.setItem("userEmail", user.email);
+    localStorage.setItem("userPhone", user.phone);
+    localStorage.setItem("userAddress", user.address);
+    alert("Profile Updated Successfully!");
+    setActiveTab("view");
+  };
 
-name: localStorage.getItem("userName") || "VENKATESH",
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
-email: localStorage.getItem("userEmail") || "Gmail@gmail.com",
+  return (
+    <div className="profile-page">
 
-phone: localStorage.getItem("userPhone") || "+91 9876543210",
+      <div className="profile-card">
 
-city: localStorage.getItem("userCity") || "Smart City"
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+          alt="profile"
+          className="profile-img"
+        />
 
-});
+        <h2>{user.name}</h2>
 
-}, []);
+        {/* Dropdown Menu */}
+        <div className="profile-menu">
+          <button onClick={() => setActiveTab("view")}>View Profile</button>
+          <button onClick={() => setActiveTab("edit")}>Edit Profile</button>
+          <button onClick={() => setActiveTab("password")}>Change Password</button>
+          <button onClick={handleLogout} className="logout-btn">Logout</button>
+        </div>
 
+        {/* View Profile */}
+        {activeTab === "view" && (
+          <div className="info">
+            <p>📧 <strong>Email:</strong> {user.email}</p>
+            <p>📱 <strong>Phone:</strong> {user.phone}</p>
+            <p>🏠 <strong>Address:</strong> {user.address}</p>
+          </div>
+        )}
 
-const handleLogout = ()=>{
+        {/* Edit Profile */}
+        {activeTab === "edit" && (
+          <div className="edit-form">
+            <input
+              type="text"
+              name="name"
+              value={user.name}
+              onChange={handleChange}
+              placeholder="Name"
+            />
+            <input
+              type="email"
+              name="email"
+              value={user.email}
+              onChange={handleChange}
+              placeholder="Email"
+            />
+            <input
+              type="text"
+              name="phone"
+              value={user.phone}
+              onChange={handleChange}
+              placeholder="Phone"
+            />
+            <input
+              type="text"
+              name="address"
+              value={user.address}
+              onChange={handleChange}
+              placeholder="Address"
+            />
+            <button onClick={handleSave}>Save Changes</button>
+          </div>
+        )}
 
-logout();
+        {/* Change Password */}
+        {activeTab === "password" && (
+          <div className="edit-form">
+            <input type="password" placeholder="Current Password" />
+            <input type="password" placeholder="New Password" />
+            <input type="password" placeholder="Confirm New Password" />
+            <button>Update Password</button>
+          </div>
+        )}
 
-navigate("/");
+      </div>
 
-};
-
-
-return(
-
-<div className="profile-page">
-
-<div className="profile-card">
-
-
-<img
-src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
-className="profile-img"
-/>
-
-
-<h2>{user.name}</h2>
-
-
-<div className="info">
-
-<p>📧 {user.email}</p>
-
-<p>📱 {user.phone}</p>
-
-<p>🏙 {user.city}</p>
-
-</div>
-
-
-
-
-
-</div>
-
-</div>
-
-);
-
+    </div>
+  );
 }
 
 export default Profile;

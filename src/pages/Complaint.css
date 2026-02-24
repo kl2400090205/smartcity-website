@@ -1,0 +1,112 @@
+/* ===============================
+   🌆 PREMIUM COMPLAINT PAGE
+================================= */
+
+.complaint-page {
+  min-height: 100vh;
+  padding: 140px 8% 80px 8%;
+  background: linear-gradient(to bottom, #081423, #0c1f36);
+  color: white;
+  text-align: center;
+}
+
+/* Heading */
+.complaint-page h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #00f5ff, #00ff94);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Subtitle */
+.subtitle {
+  opacity: 0.8;
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+
+/* Container */
+.complaint-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Form Card */
+.complaint-form {
+  background: rgba(19, 42, 68, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  transition: 0.3s ease;
+}
+
+.complaint-form:hover {
+  transform: translateY(-5px);
+}
+
+/* Labels */
+.complaint-form label {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  text-align: left;
+  font-weight: 500;
+}
+
+/* Inputs */
+.complaint-form input,
+.complaint-form select,
+.complaint-form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  margin-bottom: 10px;
+  background: #1d3a5f;
+  color: white;
+  transition: 0.3s;
+}
+
+/* Focus effect */
+.complaint-form input:focus,
+.complaint-form select:focus,
+.complaint-form textarea:focus {
+  box-shadow: 0 0 10px #00f5ff;
+}
+
+/* Textarea */
+.complaint-form textarea {
+  resize: none;
+  height: 100px;
+}
+
+/* Button */
+.complaint-form button {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+}
+
+.complaint-form button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+}
+
+/* Success Message */
+.success {
+  margin-top: 15px;
+  color: #00ffae;
+  font-weight: 500;
+}
