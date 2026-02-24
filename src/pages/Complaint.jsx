@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./Complaint.css";
 
 function Complaint() {
+
   const [formData, setFormData] = useState({
     issue: "",
     location: "",
@@ -19,15 +20,36 @@ function Complaint() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Create complaint object
+    const newComplaint = {
+      id: Date.now(), // unique id
+      issue: formData.issue,
+      location: formData.location,
+      description: formData.description,
+      status: "Pending",
+      date: new Date().toLocaleString()
+    };
+
+    // Get existing complaints
+    const existingComplaints =
+      JSON.parse(localStorage.getItem("complaints")) || [];
+
+    // Add new complaint
+    const updatedComplaints = [...existingComplaints, newComplaint];
+
+    // Save back to localStorage
+    localStorage.setItem("complaints", JSON.stringify(updatedComplaints));
+
     setSubmitted(true);
 
+    // Reset form
     setFormData({
       issue: "",
       location: "",
       description: ""
     });
 
-    // Hide success message after 3 seconds
     setTimeout(() => {
       setSubmitted(false);
     }, 3000);

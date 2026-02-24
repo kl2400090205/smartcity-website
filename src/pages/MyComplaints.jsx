@@ -1,31 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./MyComplaints.css";
 
 function MyComplaints() {
+
   const [filter, setFilter] = useState("All");
+  const [complaints, setComplaints] = useState([]);
 
-  // Dummy Complaint Data (Later you can connect backend)
-  const complaints = [
-    {
-      id: "SC001",
-      category: "Broken Street Light",
-      date: "2026-02-20",
-      status: "Pending"
-    },
-    {
-      id: "SC002",
-      category: "Garbage Collection",
-      date: "2026-02-18",
-      status: "In Progress"
-    },
-    {
-      id: "SC003",
-      category: "Road Damage",
-      date: "2026-02-15",
-      status: "Resolved"
-    }
-  ];
+  // Load complaints from localStorage
+  useEffect(() => {
+    const storedComplaints =
+      JSON.parse(localStorage.getItem("complaints")) || [];
+    setComplaints(storedComplaints);
+  }, []);
 
+  // Filter Logic
   const filteredComplaints =
     filter === "All"
       ? complaints
@@ -35,7 +23,7 @@ function MyComplaints() {
     <div className="my-complaints-page">
       <h1>My Complaints</h1>
 
-      {/* Filter */}
+      {/* Filter Section */}
       <div className="filter-section">
         <label>Filter by Status:</label>
         <select value={filter} onChange={(e) => setFilter(e.target.value)}>
@@ -52,7 +40,8 @@ function MyComplaints() {
           <thead>
             <tr>
               <th>Complaint ID</th>
-              <th>Category</th>
+              <th>Issue</th>
+              <th>Location</th>
               <th>Date</th>
               <th>Status</th>
             </tr>
@@ -61,8 +50,9 @@ function MyComplaints() {
           <tbody>
             {filteredComplaints.map((complaint) => (
               <tr key={complaint.id}>
-                <td>{complaint.id}</td>
-                <td>{complaint.category}</td>
+                <td>SC{complaint.id}</td>
+                <td>{complaint.issue}</td>
+                <td>{complaint.location}</td>
                 <td>{complaint.date}</td>
                 <td>
                   <span className={`status ${complaint.status.replace(" ", "")}`}>
