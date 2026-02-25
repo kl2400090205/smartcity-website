@@ -1,0 +1,60 @@
+.dashboard-wrapper {
+  min-height: 100vh;
+  padding: 2px 40px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.dashboard-header h1 {
+  font-size: 36px;
+  color: #00ffc3;
+  margin-bottom: 10px;
+}
+
+.dashboard-header p {
+  opacity: 0.8;
+  font-size: 16px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 255, 200, 0.15);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 255, 200, 0.35);
+}
+
+.dashboard-card .icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.dashboard-card h2 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.dashboard-card p {
+  font-size: 16px;
+  opacity: 0.9;
+}

@@ -3,19 +3,15 @@ import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login({ login }) {
-
   const navigate = useNavigate();
 
+  const [role, setRole] = useState("user");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [userCaptcha, setUserCaptcha] = useState("");
 
-  const [showForgot, setShowForgot] = useState(false);
-  const [resetEmail, setResetEmail] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-
-  // Generate CAPTCHA
+  // 🔹 CAPTCHA GENERATOR
   const generateCaptcha = () => {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let result = "";
@@ -29,45 +25,51 @@ function Login({ login }) {
     generateCaptcha();
   }, []);
 
-  // LOGIN
   const handleLogin = () => {
 
+    // CAPTCHA CHECK
     if (userCaptcha !== captcha) {
       alert("Invalid CAPTCHA ❌");
       generateCaptcha();
       return;
     }
 
-    if (email === "admin" && password === "123") {
-      alert("Admin Login Successful ✅");
-      login();
-      navigate("/home");
-    } 
+    // ================= ADMIN LOGIN =================
+    if (role === "admin") {
+
+      if (email === "admin" && password === "123") {
+        alert("Admin Login Successful ✅");
+
+        login("admin");
+        navigate("/admin");
+
+      } else {
+        alert("Invalid Admin Credentials ❌");
+      }
+
+    }
+
+    // ================= USER LOGIN =================
     else {
+
       const savedEmail = localStorage.getItem("userEmail");
       const savedPassword = localStorage.getItem("userPassword");
 
+      if (!savedEmail || !savedPassword) {
+        alert("No user found. Please register first ❌");
+        return;
+      }
+
       if (email === savedEmail && password === savedPassword) {
         alert("User Login Successful ✅");
-        login();
+
+        login("user");
         navigate("/home");
-      } 
-      else {
+
+      } else {
         alert("Invalid Email or Password ❌");
       }
-    }
-  };
 
-  // RESET PASSWORD
-  const handleResetPassword = () => {
-    const savedEmail = localStorage.getItem("userEmail");
-
-    if (resetEmail === savedEmail) {
-      localStorage.setItem("userPassword", newPassword);
-      alert("Password Updated Successfully ✅");
-      setShowForgot(false);
-    } else {
-      alert("Email not found ❌");
     }
   };
 
@@ -79,101 +81,60 @@ function Login({ login }) {
       </h1>
 
       <div className="login-container">
+        <h2>Login</h2>
 
-        {!showForgot ? (
-          <>
-            <h2>Login</h2>
+        <label>Login As</label>
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value)}
+          className="role-select"
+        >
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
 
-            <label>Email</label>
-            <input
-              type="text"
-              placeholder="Enter username"
-              value={email}
-              onChange={(e)=>setEmail(e.target.value)}
-            />
+        <label>Email</label>
+        <input
+          type="text"
+          placeholder="Enter email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-            <label>Password</label>
-            <input
-              type="password"
-              placeholder="Enter password"
-              value={password}
-              onChange={(e)=>setPassword(e.target.value)}
-            />
+        <label>Password</label>
+        <input
+          type="password"
+          placeholder="Enter password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-            {/* CAPTCHA */}
-            <div className="captcha-box">
-              <span className="captcha-text">
-                {captcha.split("").map((char, index) => (
-                  <span
-                    key={index}
-                    style={{
-                      color: `hsl(${Math.random()*360}, 100%, 50%)`,
-                      display: "inline-block",
-                      transform: `rotate(${Math.random()*30 - 15}deg)`
-                    }}
-                  >
-                    {char}
-                  </span>
-                ))}
-              </span>
+        {/* CAPTCHA */}
+        <div className="captcha-box">
+          <span className="captcha-text">{captcha}</span>
+          <button
+            type="button"
+            className="refresh-btn"
+            onClick={generateCaptcha}
+          >
+            ↻
+          </button>
+        </div>
 
-              <button
-                type="button"
-                className="refresh-btn"
-                onClick={generateCaptcha}
-              >
-                ↻
-              </button>
-            </div>
+        <input
+          type="text"
+          placeholder="Enter verification code"
+          value={userCaptcha}
+          onChange={(e) => setUserCaptcha(e.target.value)}
+        />
 
-            <input
-              type="text"
-              placeholder="Enter verification code"
-              value={userCaptcha}
-              onChange={(e)=>setUserCaptcha(e.target.value)}
-            />
+        <button className="login-btn" onClick={handleLogin}>
+          Login
+        </button>
 
-            <button className="login-btn" onClick={handleLogin}>
-              Login
-            </button>
-
-            <p className="forgot-text" onClick={()=>setShowForgot(true)}>
-              Forgot Password?
-            </p>
-
-            <p className="register-text">
-              New user? <Link to="/register">Register</Link>
-            </p>
-          </>
-        ) : (
-          <>
-            <h2>Reset Password</h2>
-
-            <label>Registered Email</label>
-            <input
-              type="text"
-              placeholder="Enter registered email"
-              value={resetEmail}
-              onChange={(e)=>setResetEmail(e.target.value)}
-            />
-
-            <label>New Password</label>
-            <input
-              type="password"
-              placeholder="Enter new password"
-              value={newPassword}
-              onChange={(e)=>setNewPassword(e.target.value)}
-            />
-
-            <button className="login-btn" onClick={handleResetPassword}>
-              Update Password
-            </button>
-
-            <p className="forgot-text" onClick={()=>setShowForgot(false)}>
-              Back to Login
-            </p>
-          </>
-        )}
+        <p className="register-text">
+          New user? <Link to="/register">Register</Link>
+        </p>
 
       </div>
     </div>

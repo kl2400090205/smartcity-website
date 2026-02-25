@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
+import AdminNavbar from "./components/AdminNavbar";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -19,142 +20,244 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import Complaint from "./pages/Complaint";
 import MyComplaints from "./pages/MyComplaints";
+import AdminDashboard from "./pages/AdminDashboard";
+import ManageCities from "./pages/ManageCities";
+import ManageComplaints from "./pages/ManageComplaints";
 
 import "./App.css";
 
 /* 🔐 Protected Route */
-function ProtectedRoute({ isLoggedIn, children }) {
+function ProtectedRoute({ isLoggedIn, role, allowedRole, children }) {
   if (!isLoggedIn) {
     return <Navigate to="/" replace />;
   }
+
+  if (allowedRole && role !== allowedRole) {
+    return <Navigate to="/" replace />;
+  }
+
   return children;
 }
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userRole, setUserRole] = useState("");
 
-  const handleLogin = () => {
+  // ✅ Load login state from localStorage (after refresh)
+  useEffect(() => {
+    const storedRole = localStorage.getItem("role");
+    if (storedRole) {
+      setIsLoggedIn(true);
+      setUserRole(storedRole);
+    }
+  }, []);
+
+  const handleLogin = (role) => {
+    localStorage.setItem("role", role);
     setIsLoggedIn(true);
+    setUserRole(role);
   };
 
   const handleLogout = () => {
+    localStorage.removeItem("role");
     setIsLoggedIn(false);
+    setUserRole("");
   };
 
   return (
     <Router>
 
-      {/* Show Navbar only when logged in */}
-      {isLoggedIn && <Navbar logout={handleLogout} />}
+      {/* ✅ USER NAVBAR */}
+      {isLoggedIn && userRole === "user" && (
+        <Navbar logout={handleLogout} role={userRole} />
+      )}
+
+      {/* ✅ ADMIN NAVBAR */}
+      {isLoggedIn && userRole === "admin" && (
+        <AdminNavbar logout={handleLogout} />
+      )}
 
       <Routes>
 
-        {/* Login */}
+        {/* ================= LOGIN ================= */}
         <Route
           path="/"
           element={
             isLoggedIn ? (
-              <Navigate to="/home" replace />
+              userRole === "admin" ? (
+                <Navigate to="/admin" replace />
+              ) : (
+                <Navigate to="/home" replace />
+              )
             ) : (
               <Login login={handleLogin} />
             )
           }
         />
 
-        {/* Register */}
         <Route path="/register" element={<Register />} />
 
-        {/* Home */}
+        {/* ================= ADMIN ROUTES ================= */}
+
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="admin"
+            >
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/manage-cities"
+          element={
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="admin"
+            >
+              <ManageCities />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/manage-complaints"
+          element={
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="admin"
+            >
+              <ManageComplaints />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* ================= USER ROUTES ================= */}
+
         <Route
           path="/home"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <Home />
             </ProtectedRoute>
           }
         />
 
-        {/* Services */}
         <Route
           path="/services"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <Services />
             </ProtectedRoute>
           }
         />
 
-        {/* Raise Complaint */}
         <Route
           path="/complaint"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <Complaint />
             </ProtectedRoute>
           }
         />
 
-        {/* My Complaints */}
         <Route
           path="/my-complaints"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <MyComplaints />
             </ProtectedRoute>
           }
         />
 
-        {/* Cities */}
         <Route
           path="/cities"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <ViewCity />
             </ProtectedRoute>
           }
         />
 
-        {/* City Details */}
         <Route
           path="/city/:cityName"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <CityDetails />
             </ProtectedRoute>
           }
         />
 
-        {/* Add City */}
         <Route
           path="/add-city"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <AddCity />
             </ProtectedRoute>
           }
         />
 
-        {/* About */}
         <Route
           path="/about"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <About />
             </ProtectedRoute>
           }
         />
 
-        {/* Profile */}
         <Route
           path="/profile"
           element={
-            <ProtectedRoute isLoggedIn={isLoggedIn}>
+            <ProtectedRoute
+              isLoggedIn={isLoggedIn}
+              role={userRole}
+              allowedRole="user"
+            >
               <Profile />
             </ProtectedRoute>
           }
         />
 
-        {/* Catch All */}
+        {/* ================= CATCH ALL ================= */}
         <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>
