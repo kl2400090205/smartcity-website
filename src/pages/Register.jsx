@@ -6,14 +6,15 @@ function Register() {
 
   const navigate = useNavigate();
 
+  const [name, setName] = useState(""); // ✅ added
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
   // REGISTER FUNCTION
-  const handleRegister = () => {
+  const handleRegister = async () => {
 
-    if (!email || !password || !confirmPassword) {
+    if (!name || !email || !password || !confirmPassword) {
       alert("Please fill all fields ❌");
       return;
     }
@@ -23,13 +24,34 @@ function Register() {
       return;
     }
 
-    // ✅ SAVE USER DATA
-    localStorage.setItem("userEmail", email);
-    localStorage.setItem("userPassword", password);
+    try {
+      const response = await fetch("http://localhost:5000/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password
+        })
+      });
 
-    alert("Registration Successful ✅");
+      const data = await response.json();
 
-    navigate("/");
+      if (response.ok) {
+        alert(data.message);
+
+        // redirect to login
+        navigate("/");
+      } else {
+        alert(data.message);
+      }
+
+    } catch (error) {
+      console.log(error);
+      alert("Registration failed ❌");
+    }
   };
 
   return (
@@ -37,6 +59,15 @@ function Register() {
       <div className="login-container">
 
         <h2>Register</h2>
+
+        {/* ✅ NAME FIELD ADDED */}
+        <label>Name</label>
+        <input
+          type="text"
+          placeholder="Enter name"
+          value={name}
+          onChange={(e)=>setName(e.target.value)}
+        />
 
         <label>Email</label>
         <input

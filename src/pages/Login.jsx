@@ -25,7 +25,8 @@ function Login({ login }) {
     generateCaptcha();
   }, []);
 
-  const handleLogin = () => {
+  // 🔥 UPDATED LOGIN FUNCTION (CONNECTED TO BACKEND)
+  const handleLogin = async () => {
 
     // CAPTCHA CHECK
     if (userCaptcha !== captcha) {
@@ -36,40 +37,47 @@ function Login({ login }) {
 
     // ================= ADMIN LOGIN =================
     if (role === "admin") {
-
       if (email === "admin" && password === "123") {
         alert("Admin Login Successful ✅");
 
         login("admin");
         navigate("/admin");
-
       } else {
         alert("Invalid Admin Credentials ❌");
       }
-
     }
 
-    // ================= USER LOGIN =================
+    // ================= USER LOGIN (BACKEND) =================
     else {
+      try {
+        const response = await fetch("http://localhost:5000/api/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, password }),
+        });
 
-      const savedEmail = localStorage.getItem("userEmail");
-      const savedPassword = localStorage.getItem("userPassword");
+        const data = await response.json();
 
-      if (!savedEmail || !savedPassword) {
-        alert("No user found. Please register first ❌");
-        return;
+        if (response.ok) {
+          alert(data.message);
+
+          // SAVE USER DATA
+          localStorage.setItem("user", JSON.stringify(data.user));
+
+          login("user");
+
+          // REDIRECT
+          navigate("/home"); // or "/dashboard"
+        } else {
+          alert(data.message);
+        }
+
+      } catch (error) {
+        console.log(error);
+        alert("Server not responding ❌");
       }
-
-      if (email === savedEmail && password === savedPassword) {
-        alert("User Login Successful ✅");
-
-        login("user");
-        navigate("/home");
-
-      } else {
-        alert("Invalid Email or Password ❌");
-      }
-
     }
   };
 

@@ -43,23 +43,27 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userRole, setUserRole] = useState("");
 
-  // ✅ Load login state from localStorage (after refresh)
+  // ✅ Load login state from localStorage
   useEffect(() => {
     const storedRole = localStorage.getItem("role");
+
     if (storedRole) {
       setIsLoggedIn(true);
       setUserRole(storedRole);
     }
   }, []);
 
+  // ✅ LOGIN HANDLER
   const handleLogin = (role) => {
     localStorage.setItem("role", role);
     setIsLoggedIn(true);
     setUserRole(role);
   };
 
+  // ✅ LOGOUT HANDLER
   const handleLogout = () => {
     localStorage.removeItem("role");
+    localStorage.removeItem("user"); // 🔥 also remove user data
     setIsLoggedIn(false);
     setUserRole("");
   };
@@ -67,12 +71,12 @@ function App() {
   return (
     <Router>
 
-      {/* ✅ USER NAVBAR */}
+      {/* 🔹 USER NAVBAR */}
       {isLoggedIn && userRole === "user" && (
         <Navbar logout={handleLogout} role={userRole} />
       )}
 
-      {/* ✅ ADMIN NAVBAR */}
+      {/* 🔹 ADMIN NAVBAR */}
       {isLoggedIn && userRole === "admin" && (
         <AdminNavbar logout={handleLogout} />
       )}
@@ -95,6 +99,7 @@ function App() {
           }
         />
 
+        {/* ================= REGISTER ================= */}
         <Route path="/register" element={<Register />} />
 
         {/* ================= ADMIN ROUTES ================= */}
@@ -257,7 +262,7 @@ function App() {
           }
         />
 
-        {/* ================= CATCH ALL ================= */}
+        {/* ================= DEFAULT ================= */}
         <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>
